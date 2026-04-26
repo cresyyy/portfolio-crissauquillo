@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useRef, useEffect } from "react";
 import { useForm, ValidationError } from '@formspree/react';
 import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 
 export default function Contact() {
-  const [showPopup, setShowPopup] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
   
   const [state, handleSubmit, reset] = useForm('mqalqgnq');
+  const showPopup = state.succeeded;
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -18,13 +18,11 @@ export default function Contact() {
 
   useEffect(() => {
     if (state.succeeded) {
-      setShowPopup(true);
       formRef.current?.reset();
     }
   }, [state.succeeded]);
 
   const handleClosePopup = () => {
-    setShowPopup(false);
     reset();
   };
 
@@ -32,10 +30,10 @@ export default function Contact() {
     <section id="contact" className="relative overflow-hidden py-16 md:py-30">
       
       {/* BACKGROUND */}
-      <img src="/images/element4 2.png" className="absolute top-10 left-[-5%] md:top-25 md:left-20 w-70 md:w-150 h-auto -translate-x-1/2 -translate-y-1/2 blur-[6px]" />
-      <img src="/images/element9.png" className="absolute top-40 right-[-60] md:top-[-8%] md:right-0 w-[650px] h-auto translate-x-1/3 blur-[6px]" />
-      <img src="/images/element4.png" className="absolute bottom-[-14%] right-[-40%] md:bottom-[-8%] md:right-[-5%] w-100 h-auto blur-[8px] rotate-[97deg]" />
-      <img src="/images/element7.png" className="absolute bottom-75 left-0 md:bottom-0 md:left-0 w-[700px] h-auto -translate-x-1/4 translate-y-1/4 opacity-30 blur-[6px]" />
+      <img alt="" src="/images/element4 2.png" className="absolute top-10 left-[-5%] md:top-20 md:left-8 lg:top-25 lg:left-20 w-70 md:w-100 lg:w-150 h-auto -translate-x-1/2 -translate-y-1/2 blur-[6px]" />
+      <img alt="" src="/images/element9.png" className="absolute top-40 right-[-60] md:top-[-2%] md:right-[-6%] lg:top-[-8%] lg:right-0 w-[360px] md:w-[460px] lg:w-[650px] h-auto translate-x-1/3 blur-[6px]" />
+      <img alt="" src="/images/element4.png" className="absolute bottom-[-14%] right-[-40%] md:bottom-[-10%] md:right-[-16%] lg:bottom-[-8%] lg:right-[-5%] w-70 md:w-80 lg:w-100 h-auto blur-[8px] rotate-[97deg]" />
+      <img alt="" src="/images/element7.png" className="absolute bottom-75 left-0 md:bottom-[-2%] md:left-[-8%] lg:bottom-0 lg:left-0 w-[340px] md:w-[520px] lg:w-[700px] h-auto -translate-x-1/4 translate-y-1/4 opacity-30 blur-[6px]" />
 
       {/* CONTENT */}
       <div className="relative z-10 max-w-7xl mx-auto px-6">
@@ -82,14 +80,14 @@ export default function Contact() {
 </div>
         
         {/* MAIN */}
-        <div className="flex flex-col lg:flex-row gap-10 md:gap-15 items-center lg:items-start">
+        <div className="flex flex-col lg:flex-row gap-10 md:gap-12 lg:gap-15 items-center lg:items-start">
 
           {/* FUNKO */}
-          <div className="lg:w-[45%] flex justify-center items-center w-full translate-y-0 md:translate-y-[5%] translate-x-0 md:translate-x-[-15%] mb-6 md:mb-0">
+          <div className="lg:w-[45%] flex justify-center items-center w-full translate-y-0 md:translate-y-[2%] lg:translate-y-[5%] translate-x-0 md:translate-x-0 lg:translate-x-[-15%] mb-6 md:mb-0">
             <img 
               src="/images/sirc1.png" 
               alt="Avatar" 
-              className="w-[100%] md:w-[90%] max-w-[320px] md:max-w-[600px] lg:max-w-none scale-100 md:scale-80 lg:scale-120 object-contain transition-transform duration-500"
+              className="w-[100%] md:w-[80%] lg:w-[90%] max-w-[320px] md:max-w-[460px] lg:max-w-none scale-100 md:scale-100 lg:scale-120 object-contain transition-transform duration-500"
             />
           </div>
 
@@ -145,7 +143,7 @@ export default function Contact() {
               </h2>
 
               <p className="text-gray-600 mb-6 font-avant">
-                I'll get back to you as soon as possible.
+                I&apos;ll get back to you as soon as possible.
               </p>
 
               <button

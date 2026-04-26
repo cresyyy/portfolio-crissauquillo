@@ -14,7 +14,6 @@ export default function Navbar() {
     { name: "Contact Me", href: "contact" },
   ];
 
-  // Custom Scroll Handler
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, id: string) => {
     e.preventDefault(); 
     const element = document.getElementById(id);
@@ -28,54 +27,62 @@ export default function Navbar() {
   };
 
   return (
-    <div className="fixed top-3 w-full flex justify-center z-50 px-2 font-sans">
-      <nav className="w-full max-w-7xl bg-white/25 backdrop-blur-md border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.08)] rounded-full px-4 py-3 grid grid-cols-2 md:grid-cols-3 items-center relative">
+    <div className="fixed top-0 left-0 w-full z-50 font-sans">
+      
+      <nav className="relative w-full 
+        bg-gradient-to-b from-[#123498]/95 to-[#061132]/95
+        backdrop-blur-xl
+        shadow-[0_4px_20px_rgba(0,0,0,0.2)] 
+        px-4 md:px-8 py-3 
+        grid grid-cols-2 lg:grid-cols-3 items-center
+        before:absolute before:inset-0 
+        before:pointer-events-none"
+      >
         
         {/* LOGO */}
         <div className="tracking-tighter">
-          <a 
-            href="/" 
-            onClick={(e) => handleScroll(e, "hero")} 
-            className="transition font-avant cursor-pointer inline-block"
+          <Link
+            href="/"
+            onClick={(e) => handleScroll(e, "hero")}
+            className="cursor-pointer inline-block"
           >
             <img
-              src="/images/icons/logo1.png"
-              className="h-8 w-auto"
+              src="/images/icons/logo-white.png"
+              alt="Cris Sauquillo logo"
+              className="h-9 w-auto"
             />
-          </a>
+          </Link>
         </div>
         
-        {/* 2. DESKTOP LINKS */}
-        <div className="hidden md:flex gap-14 justify-center items-center text-xl text-[#0A2373]">
+        {/* DESKTOP LINKS */}
+        <div className="hidden lg:flex gap-8 xl:gap-14 justify-center items-center text-lg xl:text-xl text-white">
           {navLinks.map((link) => (
             <a 
               key={link.name} 
               href={`#${link.href}`}
               onClick={(e) => handleScroll(e, link.href)}
-              className="hover:text-brand-blue transition font-bold font-avant whitespace-nowrap cursor-pointer"
+              className="hover:text-white/100 hover:font-bold transition font-regular font-avant whitespace-nowrap cursor-pointer tracking-[0.1em]"
             >
               {link.name}
             </a>
           ))}
         </div>
 
-        {/* 3. BUTTON & HAMBURGER */}
+        {/* BUTTON & HAMBURGER */}
         <div className="flex justify-end items-center gap-4">
           <a 
-            href="/files/Resume-Sauquillo.pdf" 
+            href="/files/Sauquillo-Resume.pdf" 
             download="Resume-Sauquillo.pdf"
-            className="hidden md:block bg-brand-blue text-white px-3 py-2 rounded-full text-sm font-bold hover:bg-[#204CCD] whitespace-nowrap"
+            className="hidden sm:block bg-white text-[#0A2373] px-3 py-2 rounded-full text-sm font-bold hover:bg-white/90 transition whitespace-nowrap"
           >
             Download Resume
           </a>
 
-          
           <button 
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden p-2 text-brand-dark focus:outline-none"
+            className="lg:hidden p-2 text-white focus:outline-none"
           >
-            <div className="w-6 h-5 text-[#0A2373] relative flex flex-col justify-between">   
-              {/* Close */}
+            <div className="w-6 h-5 relative flex flex-col justify-between">   
               <span className={`w-full h-0.5 bg-current transition-all ${isOpen ? 'rotate-40 translate-y-2' : ''}`} /> 
               <span className={`w-full h-0.5 bg-current transition-all ${isOpen ? 'opacity-0' : ''}`} />
               <span className={`w-full h-0.5 bg-current transition-all ${isOpen ? '-rotate-40 -translate-y-2' : ''}`} />
@@ -84,35 +91,42 @@ export default function Navbar() {
         </div>
       </nav>
 
-      {/* Mobile Menu Overlay */}
+      {/* MOBILE MENU */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-20 inset-x-2 bg-white/95 backdrop-blur-xl rounded-2xl p-4 shadow-2xl md:hidden flex flex-col items-center gap-6 z-40 border border-gray-100 w-[96%] md:w-[70%]"
+            exit={{ opacity: 0, y: -10 }}
+            className="w-full 
+              bg-gradient-to-b from-[#061132]/95 to-[#123498]/95
+              backdrop-blur-xl border-b
+              px-6 py-6 
+              flex flex-col items-center gap-6 
+              lg:hidden"
           >
             {navLinks.map((link) => (
               <a 
                 key={link.name} 
                 href={`#${link.href}`} 
                 onClick={(e) => handleScroll(e, link.href)}
-                className="text-lg font-bold text-brand-dark hover:text-brand-blue transition font-avant cursor-pointer"
+                className="text-lg font-regular text-white hover:text-white/70 hover:font-bold transition font-avant cursor-pointer tracking-[0.1em]"
               >
                 {link.name}
               </a>
             ))}
+
             <a 
-              href="/files/Resume-Sauquillo.pdf" 
+              href="/files/Sauquillo-Resume.pdf" 
               download="Resume-Sauquillo.pdf"
-              className="w-full text-center bg-brand-blue text-white px-4 py-4 rounded-2xl font-bold shadow-lg"
+              className="w-full text-center bg-white text-[#0A2373] px-4 py-4 rounded-2xl font-bold shadow-lg hover:bg-white/90 transition"
             >
               Download Resume
             </a>
           </motion.div>
         )}
       </AnimatePresence>
+
     </div>
   );
 }

@@ -4,8 +4,16 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { createPortal } from "react-dom";
 
+type Project = {
+  title: string;
+  tags: string[];
+  img: string;
+  fullImg: string;
+  desc: string;
+};
+
 // 1. DATA ARRAYS
-const UI_PROJECTS = [
+const UI_PROJECTS: Project[] = [
   {
     title: "RealHomes Property, Inc.",
     tags: ["UI/UX Design", "Web Design", "Mobile Design", "Wireframe"],
@@ -17,7 +25,7 @@ const UI_PROJECTS = [
     title: "RePay Digital Solutions",
     tags: ["UI/UX Design", "Web Design", "Mobile Design", "Wireframe"],
     img: "/images/RePay.png",
-    fullImg: "/images/RePay-1.png",
+    fullImg: "/images/Repay-1.png",
     desc: "An e-wallet platform for consumers and merchants, enabling seamless transactions and service management through a clean dashboard.",
   },
   {
@@ -64,7 +72,7 @@ const UI_PROJECTS = [
   },
 ];
 
-const GRAPHIC_PROJECTS = [
+const GRAPHIC_PROJECTS: Project[] = [
   {
     title: "Legado Motors Inc.",
     tags: ["Branding", "Graphics", "Illustrations"],
@@ -96,7 +104,7 @@ export default function Portfolio() {
 
   // Modal & Navigation State
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [activeList, setActiveList] = useState<any[]>([]);
+  const [activeList, setActiveList] = useState<Project[]>([]);
   
   // ZOOM STATE
   const [zoom, setZoom] = useState(1);
@@ -105,7 +113,7 @@ export default function Portfolio() {
     setExpanded((prev) => ({ ...prev, [section]: !prev[section] }));
   };
 
-  const openModal = (index: number, list: any[]) => {
+  const openModal = (index: number, list: Project[]) => {
     setSelectedIndex(index);
     setActiveList(list);
     setZoom(1); // Reset zoom when opening new image
@@ -137,12 +145,22 @@ export default function Portfolio() {
     const handleKey = (e: KeyboardEvent) => {
       if (selectedIndex === null) return;
       if (e.key === "Escape") closeModal();
-      if (e.key === "ArrowRight") handleNext();
-      if (e.key === "ArrowLeft") handlePrev();
+      if (e.key === "ArrowRight") {
+        setZoom(1);
+        setSelectedIndex((current) =>
+          current === null ? current : (current + 1) % activeList.length
+        );
+      }
+      if (e.key === "ArrowLeft") {
+        setZoom(1);
+        setSelectedIndex((current) =>
+          current === null ? current : (current - 1 + activeList.length) % activeList.length
+        );
+      }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
-  }, [selectedIndex]);
+  }, [activeList.length, selectedIndex]);
 
   // Disable background scroll
   useEffect(() => {
@@ -193,7 +211,7 @@ export default function Portfolio() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ delay: 0.2, duration: 0.6 }}
-          className="text-[11px] md:text-[15px] max-w-5xl mx-auto text-[#DDE2F6]/80 leading6-relaxed px-8 md:px-4 font-avant"
+          className="text-[11px] md:text-[14px] max-w-5xl mx-auto text-[#DDE2F6]/80 leading-relaxed px-6 md:px-4 font-avant"
         >
           This portfolio showcases a collection of my work in UI/UX design, web development, and graphic design. 
               Each project reflects my approach to problem-solving, attention to detail, and commitment to delivering 
@@ -202,8 +220,8 @@ export default function Portfolio() {
       </div>
 
           {/* UI SECTION */}
-          <div className="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-16 py-10 md:py-16">
-            <div className="w-full md:w-1/2">
+          <div className="flex flex-col lg:flex-row-reverse items-center gap-8 md:gap-12 lg:gap-16 py-10 md:py-16">
+            <div className="w-full lg:w-1/2">
               <motion.img
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -213,7 +231,7 @@ export default function Portfolio() {
                 className="rounded-2xl w-full h-auto"
               />
             </div>
-            <div className="md:w-1/2 max-w-lg text-left md:text-left">
+            <div className="lg:w-1/2 max-w-2xl lg:max-w-lg text-center lg:text-left">
               <h3 className="text-3xl font-bold mb-4">UI Websites & Mobile</h3>
               <p className="text-blue-100 mb-8 leading-relaxed">
                 Crafting intuitive digital experiences across web and mobile platforms.
@@ -245,7 +263,7 @@ export default function Portfolio() {
                 exit={{ height: 0, opacity: 0 }}
                 className="overflow-hidden mb-16"
               >
-                <div className="grid md:grid-cols-3 gap-4 md:gap-8 py-10">
+                <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6 lg:gap-8 py-10">
                   {UI_PROJECTS.map((project, idx) => (
                     <ProjectCard
                       key={idx}
@@ -261,11 +279,11 @@ export default function Portfolio() {
           <div className="border-t border-white/10 my-10"></div>
 
           {/* GRAPHIC SECTION */}
-          <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16 py-10 md:py-16">
-            <div className="w-full md:w-1/2">
+          <div className="flex flex-col lg:flex-row items-center gap-8 md:gap-12 lg:gap-16 py-10 md:py-16">
+            <div className="w-full lg:w-1/2">
               <img src="./images/Graphic.png" alt="Graphic Section" className="rounded-2xl w-full h-auto" />
             </div>
-            <div className="md:w-1/2 max-w-lg text-left md:text-left">
+            <div className="lg:w-1/2 max-w-2xl lg:max-w-lg text-center lg:text-left">
               <h3 className="text-3xl font-bold mb-4">Graphic Designs</h3>
               <p className="text-blue-100 mb-8 leading-relaxed">
                 Visual identities and creative assets that bring brands to life.
@@ -297,7 +315,7 @@ export default function Portfolio() {
                 exit={{ height: 0, opacity: 0 }}
                 className="overflow-hidden"
               >
-                <div className="grid md:grid-cols-3 gap-4 md:gap-8 py-10">
+                <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4 md:gap-6 lg:gap-8 py-10">
                   {GRAPHIC_PROJECTS.map((project, idx) => (
                     <ProjectCard
                       key={idx}
@@ -394,7 +412,13 @@ export default function Portfolio() {
 }
 
 // COMPACT CARD COMPONENT
-function ProjectCard({ title, tags, img, desc, onClick }: any) {
+function ProjectCard({
+  title,
+  tags,
+  img,
+  desc,
+  onClick,
+}: Project & { onClick: () => void }) {
   return (
     <div
       onClick={onClick}
